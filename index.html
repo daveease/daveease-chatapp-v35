@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08111f"><meta name="description" content="DaveEase — discover a more connected way to chat.">
+  <title>DaveEase ChatApp — V3.5 Frontend</title><link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="topbar">
+  <button class="icon-btn mobile-only" id="menuBtn" aria-label="Open menu">☰</button>
+  <a class="brand" href="#home"><img src="assets/logo.svg" alt=""/><span>Dave<span class="brand-accent">Ease</span><small>REALTIME CHAT</small></span></a>
+  <div class="top-search"><span>⌕</span><input id="globalSearch" placeholder="Search conversations and messages" aria-label="Search"></div>
+  <div class="top-actions"><span class="connection"><i></i> Demo workspace</span><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☼</button><button class="profile" title="Demo profile">AD</button></div>
+</header>
+<div class="layout" id="home">
+  <aside class="sidebar" id="sidebar">
+    <div class="workspace"><div class="workspace-logo">D</div><div><b>DaveEase Space</b><small>Personal workspace</small></div><span class="muted">⌄</span></div>
+    <button class="new-chat" id="newChatBtn">＋ <span>New conversation</span></button>
+    <div class="side-label">MESSAGES <button id="addContact" aria-label="Add contact">＋</button></div>
+    <nav class="chat-list" id="chatList"></nav>
+    <div class="side-label">YOUR SPACE</div>
+    <button class="nav-item" data-view="communities">◉ <span>Communities</span><em>Preview</em></button>
+    <button class="nav-item" data-view="status">◌ <span>Status & stories</span></button>
+    <button class="nav-item" data-view="saved">☆ <span>Saved messages</span></button>
+    <button class="nav-item" data-view="settings">⚙ <span>Settings</span></button>
+    <div class="sidebar-user"><div class="avatar me">AD</div><div><b>Agbata David</b><small>Frontend preview</small></div><button class="icon-btn" aria-label="Profile options">•••</button></div>
+  </aside>
+  <main class="main">
+    <section class="welcome-card">
+      <div class="welcome-copy"><div class="eyebrow"><i></i> CONNECT WITHOUT LIMITS</div><h1>Your world.<br><span>Your conversations.</span></h1><p>Bring your people closer with a calmer, smarter messaging experience.</p><div class="hero-actions"><button class="primary-btn" id="heroNew">Start a conversation <b>↗</b></button><span class="hero-note">Discover. Connect. Create. Grow.</span></div></div>
+      <div class="hero-visual" aria-label="Abstract 3D DaveEase communication illustration"><div class="orbital orbital-a"></div><div class="orbital orbital-b"></div><div class="glass-tile tile-main"><div class="tile-logo">D</div><b>DaveEase</b><small>Always connected</small></div><div class="glass-tile tile-float tile-one">✉<small>MESSAGES</small></div><div class="glass-tile tile-float tile-two">◉<small>COMMUNITY</small></div><div class="glass-tile tile-float tile-three">⌁<small>CALLS</small></div></div>
+    </section>
+    <section class="content-head"><div><div class="eyebrow">YOUR INBOX</div><h2 id="viewTitle">Recent conversations</h2><p id="viewSubtitle">Pick up where you left off.</p></div><div class="head-actions"><button class="soft-btn" id="filterUnread">◉ Unread</button><button class="soft-btn" id="sortBtn">↕ Recent</button></div></section>
+    <section class="inbox-grid"><div class="conversation-panel"><div class="panel-heading"><b>Messages</b><span id="chatCount">0 chats</span></div><div class="mobile-chat-list" id="mobileChatList"></div><div class="empty-hint" id="emptyHint" hidden>No conversations match your search.</div><div class="conversation-detail" id="conversationDetail"><div class="detail-empty"><div class="empty-orb">✉</div><h3>Choose a conversation</h3><p>Select someone from your inbox or start a new chat.</p><button class="primary-btn" id="emptyNew">Start chatting</button></div></div></div>
+      <aside class="right-rail"><div class="rail-card profile-card"><div class="rail-art"><div class="profile-orbit"></div><div class="avatar large">AM</div></div><div class="rail-body"><span class="online-label"><i></i> ACTIVE NOW</span><h3>Amina Musa</h3><p>Good conversations make great days.</p><button class="soft-btn full" id="railMessage">Send a message</button></div></div><div class="rail-card quick-card"><div class="panel-heading"><b>Quick access</b><span>✦</span></div><button class="quick-link" data-view="saved">☆ <span>Saved messages</span><b>→</b></button><button class="quick-link" data-view="communities">◉ <span>Communities</span><b>→</b></button><button class="quick-link" data-view="status">◌ <span>Stories & status</span><b>→</b></button></div><div class="privacy-note">◈ <span><b>Your space, your pace.</b><small>This preview stores demo messages only in this browser.</small></span></div></aside>
+    </section>
+    <footer>DAVEEASE CHATAPP <span>V3.5 FRONTEND PREVIEW</span> <span>© 2026</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="newChatDialog"><form method="dialog" id="newChatForm"><div class="dialog-head"><div><div class="eyebrow">NEW CONNECTION</div><h2>Start a conversation</h2></div><button class="icon-btn" value="cancel" aria-label="Close">✕</button></div><label>Contact name<input id="contactName" required maxlength="40" placeholder="Enter a name"></label><label>Short message<input id="firstMessage" maxlength="180" placeholder="Say hello (optional)"></label><div class="dialog-actions"><button class="soft-btn" value="cancel">Cancel</button><button class="primary-btn" id="createChat" value="default">Create chat</button></div></form></dialog>
+<script src="app.js" defer></script>
+</body></html>
